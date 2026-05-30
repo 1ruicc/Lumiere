@@ -1,0 +1,654 @@
+/* ==========================================================================
+   1. 基礎重設與變數 (Reset & Variables) —— 法式淺藍調
+   ========================================================================== */
+html {
+    scroll-behavior: smooth; /* 全站平滑滾動 */
+}
+
+:root {
+    --bg-color: #F4F7F9;       /* 柔和的法式淺藍白 */
+    --main-text: #2D3A44;      /* 質感的深石板藍褐 */
+    --accent-pink: #8FAEC6;    /* 霧面莫蘭迪藍 */
+    --accent-hover: #7594AD;   /* 滑入變深海軍藍 */
+    --lace-gray: #DDE4EA;      /* 淺蕾絲灰藍邊框 */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Playfair Display', "Helvetica Neue", "Noto Sans TC", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--main-text);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. 導覽列 (Navbar)
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 10%;
+    background-color: var(--bg-color);
+    border-bottom: 1px dashed var(--lace-gray); /* 虛線模擬蕾絲滾邊 */
+}
+
+.navbar .logo {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--main-text);
+    margin-left: 30px;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent-pink);
+    border-bottom: 1px solid var(--accent-pink);
+}
+
+/* ==========================================================================
+   3. 主視覺區 (Hero Section)
+   ========================================================================== */
+.hero {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    /* 淺藍白色半透明柔光紗遮罩 + 法式明體窗邊高質感背景圖 */
+    background: linear-gradient(rgba(244, 247, 249, 0.75), rgba(244, 247, 249, 0.75)), 
+                url('https://images.unsplash.com/photo-1598214813161-0d3f23908953?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.hero-content .subtitle {
+    font-style: italic;
+    color: var(--accent-pink);
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.hero-content h1 {
+    /* 優雅的繁體中文思源宋體與字距留白 */
+    font-family: 'Noto Serif TC', "Georgia", "Baskerville", "華康明體", serif;
+    font-size: 3.2rem;       
+    font-weight: 400;        
+    letter-spacing: 4px;     
+    margin-bottom: 20px;
+    text-shadow: 0 2px 10px rgba(244, 247, 249, 0.8); 
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    color: #4F5E6B;
+}
+
+.cta-btn {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--accent-pink);
+    color: white;
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(143, 174, 198, 0.3);
+}
+
+.cta-btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(143, 174, 198, 0.4);
+}
+
+/* ==========================================================================
+   4. 核心理念區 (Philosophy)
+   ========================================================================== */
+.philosophy {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 50px;
+    position: relative;
+    display: inline-block;
+    letter-spacing: 2px;
+}
+
+.section-title::after {
+    content: "✿"; 
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--accent-pink);
+    font-size: 1rem;
+}
+
+.feature-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.feature-item {
+    flex: 1;
+    padding: 30px 20px;
+    background-color: #FFF;
+    border: 1px solid var(--lace-gray);
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+}
+
+.feature-item h3 {
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+    color: var(--main-text);
+}
+
+.feature-item p {
+    font-size: 0.95rem;
+    color: #556673;
+    text-align: justify;
+}
+
+/* ==========================================================================
+   5. 頁尾 (Footer)
+   ========================================================================== */
+footer {
+    text-align: center;
+    padding: 40px 0;
+    border-top: 1px dashed var(--lace-gray);
+    font-size: 0.85rem;
+    color: #7B8C99;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   6. 響應式手機優化 (RWD)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .nav-links a {
+        margin: 0 15px;
+    }
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    .feature-grid {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================================================
+   7. 美味菜單頁面專用樣式 (Menu Page Styles)
+   ========================================================================== */
+.menu-header {
+    text-align: center;
+    padding: 60px 20px 30px 20px;
+}
+
+.menu-header .subtitle {
+    font-style: italic;
+    color: var(--accent-pink);
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.menu-header h1 {
+    font-size: 2.3rem;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.menu-categories {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    padding: 0 20px;
+}
+
+.cat-btn {
+    font-family: inherit;
+    background: none;
+    border: 1px solid var(--lace-gray);
+    padding: 8px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    color: var(--main-text);
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.cat-btn:hover, .cat-btn.active {
+    background-color: var(--accent-pink);
+    border-color: var(--accent-pink);
+    color: white;
+}
+
+.menu-container {
+    padding: 0 10%;
+    margin-bottom: 80px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+/* 核心基礎卡片樣式 */
+.cake-card {
+    background-color: #FFF;
+    border: 1px solid var(--lace-gray);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(45, 58, 68, 0.02);
+    
+    /* 核心動畫：當卡片狀態改變時，擁有 0.4 秒流暢的法式淡入淡出速度 */
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
+    opacity: 1;
+    transform: scale(1);
+    visibility: visible;
+}
+
+.cake-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(143, 174, 198, 0.15);
+}
+
+/* 終極修正：防破圖、防格線瓦解的隱藏類別 */
+.cake-card.is-hidden {
+    display: none; /* 完美隱藏，且不影響其他卡片在 Grid 中的完美重新卡位 */
+    opacity: 0;
+    transform: scale(0.8);
+    visibility: hidden;
+}
+
+.cake-img-wrapper {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.cake-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.cake-card:hover .cake-img-wrapper img {
+    transform: scale(1.08);
+}
+
+.cake-info {
+    padding: 25px;
+}
+
+.cake-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.cake-desc {
+    font-size: 0.9rem;
+    color: #556673;
+    height: 45px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    margin-bottom: 20px;
+}
+
+.cake-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed var(--lace-gray);
+    padding-top: 15px;
+}
+
+.cake-footer .price {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--main-text);
+}
+
+.order-link {
+    text-decoration: none;
+    color: var(--accent-pink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.order-link:hover {
+    color: var(--accent-hover);
+}
+
+/* ==========================================================================
+   8. 客製預購頁面專用樣式 (Order Page Styles)
+   ========================================================================== */
+.order-header {
+    text-align: center;
+    padding: 60px 20px 20px 20px;
+}
+
+.order-header .subtitle {
+    font-style: italic;
+    color: var(--accent-pink);
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.order-header h1 {
+    font-size: 2.3rem;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.form-container {
+    max-width: 800px;
+    margin: 0 auto 80px auto;
+    padding: 0 20px;
+}
+
+.lace-form {
+    background-color: #FFF;
+    border: 1px solid var(--lace-gray);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(45, 58, 68, 0.03);
+}
+
+.form-title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--accent-pink);
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.form-section {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.required {
+    color: #D96B6B;
+    margin-left: 3px;
+}
+
+.form-group label {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--main-text);
+}
+
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group select,
+.form-group textarea {
+    padding: 12px 15px;
+    border: 1px solid var(--lace-gray);
+    border-radius: 8px;
+    background-color: var(--bg-color);
+    color: var(--main-text);
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 0 3px rgba(143, 174, 198, 0.15);
+    background-color: #FFF;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 5px;
+}
+
+.radio-label {
+    font-weight: 400 !important;
+    font-size: 0.9rem !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-submit {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.submit-btn {
+    background-color: var(--accent-pink);
+    color: white;
+    border: none;
+    padding: 14px 50px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    letter-spacing: 1px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(143, 174, 198, 0.3);
+}
+
+.submit-btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(143, 174, 198, 0.4);
+}
+
+@media (max-width: 600px) {
+    .form-section {
+        flex-direction: column;
+        gap: 0;
+    }
+    .lace-form {
+        padding: 25px 20px;
+    }
+}
+
+/* ==========================================================================
+   9. 首頁擴充：主廚精選與好評專用樣式 (Homepage Extensions)
+   ========================================================================== */
+.section-subtitle {
+    font-style: italic;
+    color: var(--accent-pink);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1rem;
+}
+
+.chef-special {
+    padding: 80px 10%;
+    background-color: #FFF;
+    text-align: center;
+    border-top: 1px dashed var(--lace-gray);
+    border-bottom: 1px dashed var(--lace-gray);
+}
+
+.special-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+.special-item {
+    flex: 1;
+    max-width: 280px;
+    text-align: center;
+}
+
+.special-img {
+    width: 100%;
+    height: 200px;
+    border-radius: 50% 50% 0 0; /* 法式拱門造型 */
+    overflow: hidden;
+    margin-bottom: 15px;
+    border: 1px solid var(--lace-gray);
+}
+
+.special-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.special-item:hover .special-img img {
+    transform: scale(1.1);
+}
+
+.special-item h4 {
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    background-color: var(--bg-color);
+    color: var(--accent-pink);
+    padding: 3px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--accent-pink);
+}
+
+.view-more-container {
+    margin-top: 30px;
+}
+
+.outline-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--main-text);
+    border: 1px solid var(--main-text);
+    padding: 10px 30px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.outline-btn:hover {
+    background-color: var(--main-text);
+    color: #FFF;
+}
+
+.reviews {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.review-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.review-card {
+    flex: 1;
+    max-width: 450px;
+    background-color: #FFF;
+    border: 1px solid var(--lace-gray);
+    padding: 35px;
+    border-radius: 12px;
+    position: relative;
+}
+
+.review-card::before {
+    content: "“";
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    font-size: 4rem;
+    color: var(--lace-gray);
+    font-family: serif;
+    line-height: 1;
+}
+
+.review-text {
+    font-size: 0.95rem;
+    color: #4F5E6B;
+    font-style: italic;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.review-user {
+    font-size: 0.85rem;
+    color: var(--accent-pink);
+    text-align: right;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .special-grid, .review-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .special-item, .review-card {
+        max-width: 100%;
+    }
+}

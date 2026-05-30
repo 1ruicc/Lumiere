@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客製預購 - Lumière 法式手工甜點</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Lumière</div>
+        <nav class="nav-links">
+            <a href="index.html">關於我們</a>
+            <a href="menu.html">美味菜單</a>
+            <a href="order.html" class="active">客製預購</a>
+        </nav>
+    </header>
+
+    <section class="order-header">
+        <span class="subtitle">Sur Mesure</span>
+        <h1>專屬您的法式甜點</h1>
+        <p>為您的重要日子，訂製一份蕾絲般細膩的浪漫。請至少於取貨前 3 天預訂。</p>
+    </section>
+
+    <section class="form-container">
+        <form class="lace-form" id="cakeOrderForm" action="index.html" method="GET">
+            
+            <h2 class="form-title">✿ 填寫預訂資料 ✿</h2>
+
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="userName">訂購人姓名 <span class="required">*</span></label>
+                    <input type="text" id="userName" name="userName" placeholder="例如：法蘭西小姐" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userPhone">聯絡電話 <span class="required">*</span></label>
+                    <input type="tel" id="userPhone" name="userPhone" placeholder="例如：0912-345678" required>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="cakeType">選擇甜點主體 <span class="required">*</span></label>
+                    <select id="cakeType" name="cakeType" required>
+                        <option value="" disabled selected>-- 請選擇一款精緻甜點 --</option>
+                        <option value="layer-strawberry">經典草莓千層 ($220 / 切片)</option>
+                        <option value="lemon-tart">格拉斯蕾絲檸檬塔 ($180 / 份)</option>
+                        <option value="madeleine">小碎花榛果瑪德蓮 ($85 / 顆)</option>
+                        <option value="custom-birthday">【節慶限定】客製化法式戚風大蛋糕 (6吋起)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>蛋糕尺寸 / 數量 <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="cakeSize" value="standard" checked> 依主體標準規格
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="cakeSize" value="6inch"> 升級 6 吋 (適合 4-6 人)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="cakeSize" value="8inch"> 升級 8 吋 (適合 8-10 人)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="laceStyle">法式裝飾蕾絲板字樣</label>
+                    <input type="text" id="laceStyle" name="laceStyle" placeholder="例如：Joyeux Anniversaire (生日快樂)">
+                </div>
+
+                <div class="form-group">
+                    <label for="pickupDate">期望到店取貨日期 <span class="required">*</span></label>
+                    <input type="date" id="pickupDate" name="pickupDate" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="orderNotes">備註與特殊飲食需求 (如：蛋奶素、過敏原)</label>
+                <textarea id="orderNotes" name="orderNotes" rows="4" placeholder="有什麼悄悄話想告訴主廚嗎？"></textarea>
+            </div>
+
+            <div class="form-section">
+                <button type="submit" class="submit-btn">確認送出預購單</button>
+            </div>
+
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Lumière Pâtisserie. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
+</body>
+</html>

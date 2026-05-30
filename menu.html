@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美味菜單 - Lumière 法式手工甜點</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Lumière</div>
+        <nav class="nav-links">
+            <a href="index.html">關於我們</a>
+            <a href="menu.html" class="active">美味菜單</a>
+            <a href="order.html">客製預購</a>
+        </nav>
+    </header>
+
+    <section class="menu-header">
+        <span class="subtitle">Le Menu</span>
+        <h1>法式午茶饗宴</h1>
+        <p>每日現做限量甜點，將巴黎的浪漫揉進每一道工序中。</p>
+    </section>
+
+    <div class="menu-categories">
+        <button class="cat-btn active" data-filter="all">全部甜點</button>
+        <button class="cat-btn" data-filter="layer">招牌蛋糕</button>
+        <button class="cat-btn" data-filter="tart">法式塔類</button>
+        <button class="cat-btn" data-filter="normal">精緻常溫</button>
+    </div>
+
+    <section class="menu-container">
+        <div class="menu-grid">
+            
+            <div class="cake-card" data-category="layer">
+                <div class="cake-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1593424718424-cf4d83f3def1?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D       " alt="經典草莓千層">
+                </div>
+                <div class="cake-info">
+                    <h3>經典草莓千層</h3>
+                    <p class="cake-desc">24層薄透餅皮，搭配大溪地香草卡士達與大湖新鮮草莓。</p>
+                    <div class="cake-footer">
+                        <span class="price">$ 220</span>
+                        <a href="order.html" class="order-link">預購 ➔</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cake-card" data-category="tart">
+                <div class="cake-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1614174486496-344ef3e9d870?q=80&w=388&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="蕾絲檸檬塔">
+                </div>
+                <div class="cake-info">
+                    <h3>格拉斯蕾絲檸檬塔</h3>
+                    <p class="cake-desc">酸爽的西西里檸檬內餡，上方裝飾如法式蕾絲般的細緻蛋白霜。</p>
+                    <div class="cake-footer">
+                        <span class="price">$ 180</span>
+                        <a href="order.html" class="order-link">預購 ➔</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cake-card" data-category="normal">
+                <div class="cake-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1638518754956-b35c59b4f4cd?q=80&w=363&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="經典瑪德蓮">
+                </div>
+                <div class="cake-info">
+                    <h3>小碎花榛果瑪德蓮</h3>
+                    <p class="cake-desc">傳統貝殼造型，散發濃郁的焦香奶油與榛果香氣，優雅迷人。</p>
+                    <div class="cake-footer">
+                        <span class="price">$ 85</span>
+                        <a href="order.html" class="order-link">預購 ➔</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cake-card" data-category="layer">
+                <div class="cake-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1627308595171-d1b5d67129c4?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="戀戀草莓戚風">
+                </div>
+                <div class="cake-info">
+                    <h3>普羅旺斯戀戀草莓戚風</h3>
+                    <p class="cake-desc">蓬鬆的日式戚風蛋糕夾入雙層鮮草莓，抹上如婚紗般輕盈的法國歐牧鮮奶油。</p>
+                    <div class="cake-footer">
+                        <span class="price">$ 260 / 片</span>
+                        <a href="order.html" class="order-link">預購 ➔</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cake-card" data-category="layer">
+                <div class="cake-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80" alt="黑森林交響曲">
+                </div>
+                <div class="cake-info">
+                    <h3>盧昂黑森林交響曲</h3>
+                    <p class="cake-desc">70% 比利時苦甜巧克力與酒漬櫻桃的完美結合，微苦中帶有深邃的法式成熟風味。</p>
+                    <div class="cake-footer">
+                        <span class="price">$ 240 / 片</span>
+                        <a href="order.html" class="order-link">預購 ➔</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cake-card" data-category="tart">
+                <div class="cake-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1547043184-599cd7e6acb9?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="絲絨松露巧克力塔">
+                </div>
+                <div class="cake-info">
+                    <h3>古典絲絨櫻桃巧克力塔</h3>
+                    <p class="cake-desc">酥脆可可塔皮注入濃郁生巧克力甘納許，口感如絲絨般滑順。</p>
+                    <div class="cake-footer">
+                        <span class="price">$ 190</span>
+                        <a href="order.html" class="order-link">預購 ➔</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Lumière Pâtisserie. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.cat-btn');
+            const cards = document.querySelectorAll('.cake-card');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 1. 切換按鈕的 active 高亮樣式
+                    buttons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // 2. 獲取所選分類
+                    const filterValue = this.getAttribute('data-filter');
+
+                    // 3. 透過 CSS Class 動態流暢控制卡片的顯示與隱藏
+                    cards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        
+                        if (filterValue === 'all' || filterValue === cardCategory) {
+                            // 顯示符合分類的蛋糕
+                            card.classList.remove('is-hidden');
+                        } else {
+                            // 隱藏不符合分類的蛋糕
+                            card.classList.add('is-hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+</body>
+</html>
